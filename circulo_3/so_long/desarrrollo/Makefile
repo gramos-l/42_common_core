@@ -1,28 +1,52 @@
-NAME = ventana
+# ─── COMPILADOR Y FLAGS ───────────────────────────────────────
+CC		= gcc
+CFLAGS	= -Wall -Wextra -Werror
+MLX		= -L./minilibx-linux -lmlx -lXext -lX11
+LIBFT	= -L./Libft -lft
 
-SRC = main.c
+# ─── ARCHIVOS ─────────────────────────────────────────────────
+NAME	= so_long
 
-#Minilibx
-MLX_DIR = minilibx-linux
-MLX_LIB = $(MLX_DIR)/libmlx.a
-MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
-MLX_INC = -I$(MLX_DIR)
+SRC_DIR = src
+SRCS =	$(SRC_DIR)/main.c \
+		$(SRC_DIR)/args.c \
+		$(SRC_DIR)/ending.c \
+		$(SRC_DIR)/events.c \
+		$(SRC_DIR)/free_and_errors.c \
+		$(SRC_DIR)/init.c \
+		$(SRC_DIR)/map_checker.c \
+		$(SRC_DIR)/map_reader.c \
+		$(SRC_DIR)/map_reader_utils.c \
+		$(SRC_DIR)/map_utils.c \
+		$(SRC_DIR)/map_validator.c \
+		$(SRC_DIR)/player.c \
+		$(SRC_DIR)/textures.c \
+		$(SRC_DIR)/utils.c
 
-CC = gcc 
+OBJS = $(SRCS:.c=.o)
 
-CFLAGS = -Wall -Wextra -Werror
+INCLUDES = -I./include -I./Libft -I./minilibx-linux
 
-all: $(MLX_LIB) $(NAME)
+# ─── REGLAS ────────────────────────────────────────────────────
+all: $(NAME)
 
-$(NAME): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(NAME) $(MLX_FLAGS) $(MLX_INC)
+$(NAME): $(OBJS)
+	@make -C ./Libft
+	@make -C ./minilibx-linux
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(MLX) $(LIBFT)
 
-$(MLX_LIB):
-	$(make) -C $(MLX_DIR)
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@ $(INCLUDES)
 
 clean:
-	$(MAKE) -C $(MLX_DIR) clean
+	@rm -f $(OBJS)
+	@make clean -C ./Libft
+	@make clean -C ./minilibx-linux
 
 fclean: clean
-	rm -f $(NAME)
+	@rm -f $(NAME)
+	@make fclean -C ./Libft
+
 re: fclean all
+
+.PHONY: all clean fclean re
