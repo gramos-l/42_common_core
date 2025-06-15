@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 02:35:24 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 10:47:56 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/15 11:20:34 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 
 # include "../Libft/libft.h"
 # include "minilibx-linux/mlx.h"
-# include "../include/get_next_line.h"
+# include "../GNL/get_next_line.h"
 
 // ───── DEFINICIONES ─────
 # define TILE_SIZE 32

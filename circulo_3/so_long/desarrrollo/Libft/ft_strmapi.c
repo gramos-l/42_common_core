@@ -6,13 +6,24 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/23 16:42:21 by gramos-l          #+#    #+#             */
-/*   Updated: 2024/03/23 17:10:56 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/15 11:47:02 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+
+static size_t	ft_strlen( const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
 
 char	*ft_strmapi(const char *s, char (*f)(unsigned int, char))
 {

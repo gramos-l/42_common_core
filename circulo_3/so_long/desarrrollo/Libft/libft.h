@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/01 16:36:40 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 09:22:34 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/15 11:48:31 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ char	*ft_strchr(const char *cadena, int caracter);
 char	*ft_strdup(const char *source);
 size_t	ft_strlcat(char *fin, const char *origen, size_t size);
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize);
-size_t	ft_strlen(const char *s);
 int		ft_strcmp(const char *s1, const char *s2);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	*ft_strnstr(const char *haystack, const char *needle, size_t len);
@@ -46,7 +45,6 @@ int		ft_tolower(int c);
 int		ft_toupper(int c);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 void	*ft_memmove(void *dst, const void *src, size_t len);
-char	*ft_strjoin(char *s1, char *s2);
 char	*ft_strtrim(char const *s1, char const *set);
 char	**ft_split(char const *s, char c);
 void	*ft_calloc(size_t count, size_t size);

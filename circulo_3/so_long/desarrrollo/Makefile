@@ -14,7 +14,6 @@ SRCS =	$(SRC_DIR)/main.c \
 		$(SRC_DIR)/events.c \
 		$(SRC_DIR)/free_and_errors.c \
 		$(SRC_DIR)/init.c \
-		$(SRC_DIR)/map_checker.c \
 		$(SRC_DIR)/map_reader.c \
 		$(SRC_DIR)/map_reader_utils.c \
 		$(SRC_DIR)/map_utils.c \
@@ -31,9 +30,10 @@ INCLUDES = -I./include -I./Libft -I./minilibx-linux
 all: $(NAME)
 
 $(NAME): $(OBJS)
+	@make -C ./GNL
 	@make -C ./Libft
 	@make -C ./minilibx-linux
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(MLX) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(MLX) $(LIBFT) -L./GNL -lftgnl
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@ $(INCLUDES)

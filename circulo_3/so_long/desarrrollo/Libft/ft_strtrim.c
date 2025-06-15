@@ -6,12 +6,23 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/03/22 16:09:16 by gramos-l          #+#    #+#             */
-/*   Updated: 2024/03/23 10:08:04 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/15 11:47:15 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdlib.h>
+
+static size_t	ft_strlen( const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
