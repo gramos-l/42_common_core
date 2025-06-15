@@ -1,0 +1,33 @@
+main.c > main
+init.c > 			init_game
+					setup_window_and_render
+					start_game
+ending.c >			free_map
+					end_game
+map_reader.c >		load_map_lines
+					read_map
+map_reader_util>	count_map_lines
+					open_map
+					allocate_map
+					read_lines
+map_validator >		is_rectangular
+					check_walls
+					check_elements
+					validate_map
+					is_valid_char
+map_utils >			map_width
+					map_height
+					duplicate_map
+					find_player_position
+					is_map_playable
+textures.c >		load_textures
+					render_tile
+					render_map
+player.c >			can_move_to
+					move_player
+events.c >			handle_keypress
+					handle_window_close
+free_&_errors >		free_textures
+					error_exit
+utils.c >			write_number
+args.c >			check_args
