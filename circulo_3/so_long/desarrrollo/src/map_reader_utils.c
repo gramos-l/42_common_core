@@ -6,14 +6,14 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 09:36:50 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 11:28:42 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/18 02:31:08 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/so_long.h"
 #include "../GNL/get_next_line.h"
 
-int	count_map_lines(const char *path)
+int count_map_lines(const char *path)
 {
 	int		fd;
 	int		lines;
@@ -26,8 +26,7 @@ int	count_map_lines(const char *path)
 		perror("Error al abrir el mapa para contar");
 		exit(EXIT_FAILURE);
 	}
-	line = get_next_line(fd);
-	while (line)
+	while ((line = get_next_line(fd)))
 	{
 		lines++;
 		free(line);

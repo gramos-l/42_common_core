@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 08:15:16 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 10:13:02 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/18 05:21:55 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,25 +79,29 @@ int	is_map_playable(char **map)
 	int		y;
 	int		x;
 
-	y = 0;
 	copy = duplicate_map(map);
 	if (!find_player_position(copy, &y, &x))
-		return (free_map(copy), 0);
+	{
+		return (0);
+	}
 	flood_fill(copy, y, x);
+	y = 0;
 	while (copy[y])
 	{
 		x = 0;
 		while (copy[y][x])
 		{
 			if (copy[y][x] == 'C' || copy[y][x] == 'E')
-				return (free_map(copy), 0);
+			{
+				return (0);
+			}
 			x++;
 		}
 		y++;
 	}
-	free_map(copy);
 	return (1);
 }
+
 
 
 

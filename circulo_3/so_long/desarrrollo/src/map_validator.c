@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 06:36:09 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 10:13:23 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/18 05:18:28 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,11 @@ int	validate_map(char **map)
 	if (!check_elements(map, &p, &e, &c))
 	{
 		write(2, "Error: el mapa debe tener 1P, 1E y al menos 1C\n", 47);
+		return (0);
+	}
+	if (!is_map_playable(map))
+	{
+		write(2, "Error: no hay un camino calido entre p, c y e\n", 47);
 		return (0);
 	}
 	return (1);

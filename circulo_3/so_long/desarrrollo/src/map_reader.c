@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/18 04:02:56 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 10:15:15 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/18 04:36:48 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ char	**read_map(const char *path)
 
 void	flood_fill(char **map, int y, int x)
 {
-	if (map[y][x] == '1' || map[y][x] == 'V')
+	if (map[y][x] == '1' || map[y][x] == 'V' || map[y][x] == 'E')
 		return ;
 	map[y][x] = 'V';
 	flood_fill(map, y + 1, x);

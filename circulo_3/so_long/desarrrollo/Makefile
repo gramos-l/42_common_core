@@ -1,51 +1,69 @@
-# ─── COMPILADOR Y FLAGS ───────────────────────────────────────
-CC		= gcc
-CFLAGS	= -Wall -Wextra -Werror
-MLX		= -L./minilibx-linux -lmlx -lXext -lX11
-LIBFT	= -L./Libft -lft
+NAME = so_long
 
-# ─── ARCHIVOS ─────────────────────────────────────────────────
-NAME	= so_long
+# ─── COMPILADOR ─────────────────────────────────────────────────────
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+RM = rm -f
 
+# ─── DIRECTORIOS ────────────────────────────────────────────────────
 SRC_DIR = src
-SRCS =	$(SRC_DIR)/main.c \
-		$(SRC_DIR)/args.c \
-		$(SRC_DIR)/ending.c \
-		$(SRC_DIR)/events.c \
-		$(SRC_DIR)/free_and_errors.c \
-		$(SRC_DIR)/init.c \
-		$(SRC_DIR)/map_reader.c \
-		$(SRC_DIR)/map_reader_utils.c \
-		$(SRC_DIR)/map_utils.c \
-		$(SRC_DIR)/map_validator.c \
-		$(SRC_DIR)/player.c \
-		$(SRC_DIR)/textures.c \
-		$(SRC_DIR)/utils.c
+OBJ_DIR = obj
+INC_DIR = include
 
-OBJS = $(SRCS:.c=.o)
+# ─── LIBRERÍAS ──────────────────────────────────────────────────────
+LIBFT_DIR = Libft
+GNL_DIR = GNL
+MLX_DIR = minilibx-linux
 
-INCLUDES = -I./include -I./Libft -I./minilibx-linux
+LIBFT = $(LIBFT_DIR)/libft.a
+GNL = $(GNL_DIR)/libftgnl.a
+MLX = $(MLX_DIR)/libmlx.a
 
-# ─── REGLAS ────────────────────────────────────────────────────
+# ─── ARCHIVOS FUENTE ───────────────────────────────────────────────
+SRCS = $(wildcard $(SRC_DIR)/*.c)
+OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+# ─── INCLUDES ───────────────────────────────────────────────────────
+INCLUDES = -I$(INC_DIR) -I$(LIBFT_DIR) -I$(GNL_DIR) -I$(MLX_DIR)
+
+# ─── LINKING FLAGS ──────────────────────────────────────────────────
+MLX_FLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lbsd
+LIB_FLAGS = -L$(LIBFT_DIR) -lft -L$(GNL_DIR) -lftgnl
+
+# ─── REGLA PRINCIPAL ────────────────────────────────────────────────
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	@make -C ./GNL
-	@make -C ./Libft
-	@make -C ./minilibx-linux
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(MLX) $(LIBFT) -L./GNL -lftgnl
+$(NAME): $(LIBFT) $(GNL) $(MLX) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) $(MLX_FLAGS) $(LIB_FLAGS)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@ $(INCLUDES)
+# ─── OBJETOS ────────────────────────────────────────────────────────
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+# ─── LIBRERÍAS ──────────────────────────────────────────────────────
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+$(GNL):
+	$(MAKE) -C $(GNL_DIR)
+
+$(MLX):
+	$(MAKE) -C $(MLX_DIR)
+
+# ─── LIMPIEZA ───────────────────────────────────────────────────────
 clean:
-	@rm -f $(OBJS)
-	@make clean -C ./Libft
-	@make clean -C ./minilibx-linux
+	$(RM) -r $(OBJ_DIR)
+	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(GNL_DIR) clean
+	$(MAKE) -C $(MLX_DIR) clean
 
 fclean: clean
-	@rm -f $(NAME)
-	@make fclean -C ./Libft
+	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(GNL_DIR) fclean
 
 re: fclean all
 
