@@ -36,11 +36,13 @@ char	**read_map(const char *path)
 
 void	flood_fill(char **map, int y, int x)
 {
-	if (map[y][x] == '1' || map[y][x] == 'V' || map[y][x] == 'E')
-		return ;
-	map[y][x] = 'V';
+	if (map[y][x] == '1' || map[y][x] == 'V')
+		return;
+	if (map[y][x] != 'E')
+		map[y][x] = 'V';
 	flood_fill(map, y + 1, x);
 	flood_fill(map, y - 1, x);
 	flood_fill(map, y, x + 1);
 	flood_fill(map, y, x - 1);
 }
+
