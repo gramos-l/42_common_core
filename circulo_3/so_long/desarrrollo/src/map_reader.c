@@ -34,15 +34,28 @@ char	**read_map(const char *path)
 	return (map);
 }
 
-void	flood_fill(char **map, int y, int x)
+void	flood_fill(t_game *game, int move_x, int move_y)
 {
-	if (map[y][x] == '1' || map[y][x] == 'V')
-		return;
-	if (map[y][x] != 'E')
-		map[y][x] = 'V';
-	flood_fill(map, y + 1, x);
-	flood_fill(map, y - 1, x);
-	flood_fill(map, y, x + 1);
-	flood_fill(map, y, x - 1);
+	if (move_x < 0 || move_y < 0 || move_x >= game->colum
+		|| move_y >= game->row || game->mapcopy[move_x][move_y] == '1'
+			|| game->mapcopy[move_x][move_y] == 'X')
+		return ;
+	if (((game->mapcopy[move_x + 1][move_y] == 'E')
+		|| (game->mapcopy[move_x - 1][move_y] == 'E'))
+		&& ((game->mapcopy[move_x][move_y + 1] == '1')
+			|| (game->mapcopy[move_x][move_y - 1] == '1')))
+		return ;
+	if (((game->mapcopy[move_x][move_y + 1] == 'E')
+		|| (game->mapcopy[move_x][move_y - 1] == 'E'))
+		&& ((game->mapcopy[move_x + 1][move_y] == '1')
+		|| (game->mapcopy[move_x - 1][move_y] == '1')))
+		return ;
+	if (game->mapcopy[move_x][move_y] == 'E' ||
+		game->mapcopy[move_x][move_y] == 'C')
+		game->mapcopy[move_x][move_y] = '0';
+	game->mapcopy[move_x][move_y] = 'X';
+	flood_fill(game, move_x - 1, move_y);
+	flood_fill(game, move_x + 1, move_y);
+	flood_fill(game, move_x, move_y - 1);
+	flood_fill(game, move_x, move_y + 1);
 }
-
