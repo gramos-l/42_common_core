@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 06:36:09 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/19 13:16:29 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 16:52:04 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,32 +113,22 @@ int	check_elements(char **map, int *p, int *e, int *c)
 	return (*p == 1 && *e == 1 && *c >= 1);
 }
 
-int	is_map_playable(char **map)
+int is_map_playable(char **map)
 {
 	char	**copy;
-	int		y;
-	int		x;
+	int		start_y;
+	int		start_x;
+	int		playable;
 
 	copy = duplicate_map(map);
-	if (!find_player_position(copy, &y, &x))
+	if (!copy || !find_player_position(copy, &start_y, &start_x))
 	{
+		if (copy)
+			free_map_copy(copy);
 		return (0);
 	}
-	flood_fill(copy, y, x);
-	y = 0;
-	while (copy[y])
-	{
-		x = 0;
-		while (copy[y][x])
-		{
-			if (copy[y][x] == 'C' || copy[y][x] == 'E')
-			{
-				return (0);
-			}
-			x++;
-		}
-		y++;
-	}
-	return (1);
+	flood_fill(copy, start_y, start_x);
+	playable = !iterator_copy(copy);
+	free_map_copy(copy);
+	return (playable);
 }
-

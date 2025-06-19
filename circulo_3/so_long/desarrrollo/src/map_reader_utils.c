@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 09:36:50 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/18 17:59:05 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 16:34:08 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ int	count_map_lines(const char *path)
 	{
 		lines++;
 		free(line);
+		line = get_next_line(fd);
 	}
 	close(fd);
 	return (lines);
@@ -79,4 +80,14 @@ void	read_lines(int fd, char **map)
 		line = get_next_line(fd);
 	}
 	map[i] = NULL;
+}
+
+void	free_map_copy(char **copy)
+{
+	int	i;
+
+	i = 0;
+	while (copy[i])
+		free(copy[i++]);
+	free(copy);
 }

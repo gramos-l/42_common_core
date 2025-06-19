@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 02:35:24 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 11:20:34 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 16:49:17 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,5 +93,7 @@ void	write_number(int n);
 void	check_args(int argc, char **argv);
 void	free_map(char **map);
 void	error_exit(const char *msg);
+int		iterator_copy(char **copy);
+void	free_map_copy(char **copy);
 
 #endif

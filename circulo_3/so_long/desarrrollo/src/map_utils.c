@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 08:15:16 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/19 13:16:35 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 16:48:57 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,13 @@ char	**duplicate_map(char **map)
 	while (i < height)
 	{
 		copy[i] = ft_strdup(map[i]);
+		if (!copy[i])
+		{
+			while (--i >= 0)
+				free (copy[i]);
+			free(copy);
+			return (NULL);
+		}
 		i++;
 	}
 	copy[i] = NULL;
