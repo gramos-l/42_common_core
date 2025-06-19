@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/02/01 16:36:40 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 11:48:31 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 14:14:00 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 # define LIBFT_H
 
 # include <stddef.h>
+# include <stdlib.h>
+# include <stdio.h>
 
 typedef struct s_list
 {
