@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 08:19:18 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 09:46:52 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 13:13:42 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ int	can_move_to(t_game *game, int y, int x)
 	char	tile;
 
 	tile = game->map[y][x];
-	if (tile == '1')
+	if (tile == '1' || (tile == 'E' && game->collectibles > 0))
 		return (0);
 	return (1);
 }

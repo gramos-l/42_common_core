@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 08:21:35 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/18 04:48:07 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 12:33:29 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,9 @@ void	setup_window_and_render(t_game *game)
 	mlx_hook(game->win, 17, 0, handle_window_close, game);
 }
 
-void	start_game(t_game *game, char *path)
+void	start_game(t_game *game, char *map)
 {
-	game->map = read_map(path);
+	game->map = read_map(map);
 	if (!game -> map)
 		end_game (game, "error al abrir el mapa");
 	printf("===> [DEBUG] mapa leido correctamente\n");

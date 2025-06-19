@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 09:19:51 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/18 02:18:36 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 13:02:19 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	check_args(int argc, char **argv)
 
 	if (argc != 2)
 	{
-		write(2, "Uso: ./so_long mapa.ber\n",25);
+		write(2, "Uso: ./so_long mapa.ber\n", 25);
 		exit(1);
 	}
 	filename = argv[1];

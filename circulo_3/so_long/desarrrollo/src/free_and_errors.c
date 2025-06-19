@@ -6,7 +6,7 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/15 08:36:43 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 09:48:23 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 13:43:29 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	free_textures(t_game *game)
 
 void	error_exit(const char *msg)
 {
-	write(2, msg, strlen(msg));
+	write(2, msg, ft_strlen(msg));
 	write(2, "\n", 1);
 	exit(EXIT_FAILURE);
 }

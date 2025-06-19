@@ -6,12 +6,11 @@
 /*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/01/17 18:42:00 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/06/15 11:46:17 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/06/19 13:06:32 by gramos-l         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
 
 static size_t	ft_strlen( const char *s)
 {
@@ -22,6 +21,7 @@ static size_t	ft_strlen( const char *s)
 		i++;
 	return (i);
 }
+
 size_t	ft_strlcat(char *fin, const char *origen, size_t size)
 {
 	char	*origen_s;
