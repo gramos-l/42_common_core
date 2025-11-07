@@ -3,91 +3,94 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: goramos- <goramos-@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/01 01:28:05 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/02/03 15:34:54 by gramos-l         ###   ########.fr       */
+/*   Created: 2025/11/07 17:42:13 by goramos-          #+#    #+#             */
+/*   Updated: 2025/11/07 18:04:30 by goramos-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-char	*ft_read_file(int fd, char *s1)
+char	*ft_free(char *s1, char *s2)
+{
+	if (s1)
+		free(s1);
+	if (s2)
+		free(s2);
+	return (NULL);
+}
+
+static char	*ft_read_file(int fd, char *storage)
 {
 	char	*buffer;
-	int		bytes_read;
+	ssize_t	bytes_read;
 
-	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (ft_strchr(storage, '\n'))
+		return (storage);
+	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
-		return (NULL);
+		return (ft_free(storage, NULL));
 	bytes_read = 1;
-	while (!ft_strchr(s1, '\n') && bytes_read > 0)
+	while (!ft_strchr(storage, '\n') && bytes_read > 0)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
-		if (bytes_read == -1)
-		{
-			free(buffer);
-			free(s1);
-			return (NULL);
-		}
+		if (bytes_read < 0)
+			return (ft_free(storage, buffer));
 		buffer[bytes_read] = '\0';
-		s1 = ft_strjoin(s1, buffer);
-		if (!s1)
-			break ;
+		storage = ft_strjoin(storage, buffer);
+		if (!storage)
+			return (ft_free(NULL, buffer));
 	}
 	free(buffer);
-	return (s1);
+	return (storage);
 }
 
-char	*ft_remove_line(char *buffer)
-{
-	int		z;
-	int		s;
-	char	*new_buffer;
-
-	z = 0;
-	while (buffer[z] && buffer[z] != '\n')
-		z++;
-	if (!buffer[z])
-	{
-		free(buffer);
-		return (NULL);
-	}
-	new_buffer = malloc(sizeof(char) * (ft_strlen(buffer) - z));
-	if (!new_buffer)
-		return (NULL);
-	z++;
-	s = 0;
-	while (buffer[z])
-		new_buffer[s++] = buffer[z++];
-	new_buffer[s] = '\0';
-	free(buffer);
-	return (new_buffer);
-}
-
-char	*ft_return_line(char *buffer)
+static char	*ft_extract_line(char *buf)
 {
 	char	*line;
-	int		z;
+	size_t	i;
 
-	z = 0;
-	if (!buffer[z])
+	if (!buf || !*buf)
 		return (NULL);
-	while (buffer[z] && buffer[z] != '\n')
-		z++;
-	line = malloc(sizeof(char) * (z + 2));
+	i = 0;
+	while (buf[i] && buf[i] != '\n')
+		i++;
+	line = malloc(i + (buf[i] == '\n') + 1);
 	if (!line)
 		return (NULL);
-	z = 0;
-	while (buffer[z] && buffer[z] != '\n')
+	i = 0;
+	while (buf[i] && buf[i] != '\n')
 	{
-		line[z] = buffer[z];
-		z++;
+		line[i] = buf[i];
+		i++;
 	}
-	if (buffer[z] == '\n')
-		line[z++] = '\n';
-	line[z] = '\0';
+	if (buf[i] == '\n')
+		line[i++] = '\n';
+	line[i] = '\0';
 	return (line);
+}
+
+static char	*ft_new_buffer(char *buf)
+{
+	size_t	i;
+	char	*new_buf;
+
+	if (!buf)
+		return (NULL);
+	i = 0;
+	while (buf[i] && buf[i] != '\n')
+		i++;
+	if (!buf[i])
+		return (ft_free(buf, NULL));
+	new_buf = ft_strdup_from(buf, i + 1);
+	free(buf);
+	if (!new_buf || !*new_buf)
+	{
+		free(new_buf);
+		return (NULL);
+	}
+	return (new_buf);
 }
 
 char	*get_next_line(int fd)
@@ -99,8 +102,17 @@ char	*get_next_line(int fd)
 		return (NULL);
 	buffer = ft_read_file(fd, buffer);
 	if (!buffer)
+	{
+		buffer = NULL;  // ft_read_file ya liberó todo
 		return (NULL);
-	line = ft_return_line(buffer);
-	buffer = ft_remove_line(buffer);
+	}
+	line = ft_extract_line(buffer);
+	if (!line)
+	{
+		free(buffer);
+		buffer = NULL;
+		return (NULL);
+	}
+	buffer = ft_new_buffer(buffer);
 	return (line);
 }

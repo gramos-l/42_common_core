@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gramos-l <gramos-l@student.42madrid.com    +#+  +:+       +#+        */
+/*   By: goramos- <goramos-@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/01 01:28:05 by gramos-l          #+#    #+#             */
-/*   Updated: 2025/02/01 01:28:08 by gramos-l         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:39:09 by goramos-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,11 @@
 char	*get_next_line(int fd);
 char	*ft_remove_line(char *buffer);
 char	*ft_return_line(char *buffer);
-char	*ft_read_file(int fd, char *resource);
 char	*ft_strjoin(char *s1, const char *s2);
 char	*ft_strchr(const char *s, int c);
 size_t	ft_strlen(const char *theline);
 void	*ft_memcpy(void *dst, const void *src, size_t n);
+char	*ft_strdup_from(const char *s, int start);
+char	*ft_free(char *s1, char *s2);
 
 #endif
