@@ -47,9 +47,9 @@ void	check_path(char **args, char *path)
 {
 	if (!path)
 	{
-		free_array(args, 0);
 		ft_putstr_fd("Command not found: ", STDERR_FILENO);
 		ft_putendl_fd(args[0], STDERR_FILENO);
+		free_array(args, 0);
 		exit(127);
 	}
 }
