@@ -1,0 +1,11 @@
+# Objetos, librerías y binarios generados
+*.o
+*.a
+*.dSYM/
+a.out
+circulo_3/Push_swap/push_swap
+circulo_3/so_long/desarrrollo/so_long
+circulo_3/so_long/desarrrollo/ventana
+
+# macOS
+.DS_Store
