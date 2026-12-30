@@ -76,8 +76,5 @@ void	exec_child(char *cmd, char **envp, int in_fd, int out_fd)
 	perror("execve failed");
 	free(path);
 	free_array(args, 0);
-	perror(args[0]);
-	free(path);
-	free_array(args, 0);
 	exit(127);
 }
