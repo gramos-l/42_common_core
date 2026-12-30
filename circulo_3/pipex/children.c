@@ -22,6 +22,8 @@ pid_t	first_child(char *cmd, char **envp, int fd[2], int infile)
 	if (first_child_pid == 0)
 	{
 		close(fd[0]);
+		if (infile < 0)
+			exit(EXIT_FAILURE);
 		exec_child(cmd, envp, infile, fd[1]);
 	}
 	return (first_child_pid);

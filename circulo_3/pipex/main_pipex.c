@@ -22,10 +22,7 @@ int	main(int argc, char **argv, char **envp)
 	}
 	infile = open(argv[1], O_RDONLY);
 	if (infile < 0)
-	{
-		close(infile);
-		error_exit("there´s an error with the infile, check it please");
-	}
+		perror(argv[1]);
 	init_pipex(argv, envp, infile);
 	return (0);
 }
@@ -43,7 +40,8 @@ void	init_pipex(char **argv, char **envp, int infile)
 	close(fds[1]);
 	p2 = second_child(argv[3], envp, fds, argv[4]);
 	close(fds[0]);
-	close(infile);
+	if (infile >= 0)
+		close(infile);
 	waitpid(p1, NULL, 0);
 	waitpid(p2, &status, 0);
 	if (WIFEXITED(status))
