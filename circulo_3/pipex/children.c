@@ -38,7 +38,6 @@ pid_t	second_child(char *cmd, char **envp, int fd[2], char *out)
 	if (second_child_pid == 0)
 	{
 		fd_out = open(out, O_CREAT | O_RDWR | O_TRUNC, 0644);
-		close(fd[1]);
 		exec_child(cmd, envp, fd[0], fd_out);
 	}
 	return (second_child_pid);
